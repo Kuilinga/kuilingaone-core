@@ -1,15 +1,10 @@
-Craft App Libraries
-===================
+# kuilingaone-core — KuilingaOffice
 
-<a href="https://sonarcloud.io/project/overview?id=storytold_craft-libs"><img alt="Scanned by SonarCloud" src="https://img.shields.io/badge/Scanned_by-SonarCloud-4b9fd5?style=flat-square&logo=sonarqubecloud&logoColor=white"></a>
-<a href="https://coderabbit.ai"><img alt="Reviewed by CodeRabbit" src="https://img.shields.io/coderabbit/prs/github/storytold/craft-libs?style=flat-square&label=Reviewed%20by%20CodeRabbit&logo=coderabbit"></a>
+Socle technique partagé de la suite **KuilingaOffice** (développé pour **KuilingaOS** par **Kuilinga Digital Hub** — [kuilinga.tech](https://kuilinga.tech)).
 
-This repo contains libraries used by the various Craft Apps. It's a Rust monorepo workspace, and the libraries can be included by any Craft Apps that need them.
+Ce dépôt (`https://github.com/Kuilinga/kuilingaone-core`) regroupe les bibliothèques Rust (workspace Cargo) utilisées par les applications **KuilingaOffice** (`kwrite`, `kequa`, `kprez`, ainsi que la façade aliasée en `kuilinga`).
 
-In the future this may grow to include non-Rust library code.
-
-If any libraries grow beyond Craft App usage, eg. RAW format support, they may be promoted out and into their own libraries for the broader ecosystem to take advantage of.
-
+> Basé sur `craft-libs` (double licence `MIT OR Apache-2.0`). Les mentions de copyright, notices et attributions d'origine sont intégralement conservées dans [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE), [NOTICE](NOTICE) et [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Layout
 
@@ -18,40 +13,22 @@ A Cargo workspace (edition 2024, resolver 3). Each library is a crate under `cra
 (`license.workspace = true`, and so on) and `[lints] workspace = true`. A crate that another
 member depends on is registered in `[workspace.dependencies]` in the root `Cargo.toml`.
 
-## Use a released version
+## Utilisation dans KuilingaOffice
 
-The first coordinated release is **[v0.1.0](https://github.com/storytold/craft-libs/releases/tag/v0.1.0)**.
-It gives consumers a fixed baseline while development continues on `main`. All five crates
-share this version. They require Rust 1.95 or later; the UI integrations use egui 0.36.
+Les applications de la suite (`kwrite`, `kequa`, `kprez`) consomment ce dépôt comme socle partagé (version `0.1.0`, Rust 1.95 ou supérieur, intégrations UI basées sur egui 0.36).
 
-Add only the crates you need, using the same tag for every craft-libs dependency:
+Ajoutez uniquement les crates nécessaires depuis le dépôt `https://github.com/Kuilinga/kuilingaone-core` :
 
 ```toml
 [dependencies]
-craft-ui = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0" }
-craft-settings = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0" }
-# Optional, for egui close handling and the macOS application menu:
-craft-quit = { git = "https://github.com/storytold/craft-libs", tag = "v0.1.0", features = ["menu"] }
+craft-ui = { git = "https://github.com/Kuilinga/kuilingaone-core" }
+craft-settings = { git = "https://github.com/Kuilinga/kuilingaone-core" }
+# Optionnel, pour la fermeture egui et le menu d'application macOS :
+craft-quit = { git = "https://github.com/Kuilinga/kuilingaone-core", features = ["menu"] }
 ```
 
-`craft-atomic` and `craft-print` use the same dependency syntax. Enable `craft-ui`'s
-`serde` feature if you need to serialize its docking layout. These are Git releases;
-crates.io publication is deferred.
-
-Release tags are never moved or reused. For a commit pin, resolve the tag with
-`git ls-remote https://github.com/storytold/craft-libs 'refs/tags/v0.1.0^{}'` and replace
-`tag = "v0.1.0"` with `rev = "<full commit SHA>"` on every craft-libs dependency.
-Use either `tag` or `rev`, not both. An existing commit pin keeps working; switching to this
-release may require adapting to changes since that commit.
-
-Commit your application's `Cargo.lock` and build with `cargo build --locked` for reproducible
-Rust dependency resolution. A Git pin fixes craft-libs source, not every transitive dependency.
-A library's own lockfile does not constrain its downstream consumers. Upgrade deliberately:
-read the release notes, update all craft-libs pins together, refresh the lockfile with
-`cargo check`, and run your application's tests and affected workflows before committing.
-
-See the [release notes](CHANGELOG.md) for included functionality and known limits, and the
-[versioning policy](docs/versioning.md) for compatibility guarantees and release checks.
+Pour un build reproductible, validez le `Cargo.lock` de votre application et compilez avec `cargo build --locked`.
+Consultez [CHANGELOG.md](CHANGELOG.md) pour les notes de version et [docs/versioning.md](docs/versioning.md) pour la politique de versionnement.
 
 ## Libraries
 
@@ -570,10 +547,14 @@ Framework docs:
 - [Docking](docs/ui-docking.md): the dock model, `DockArea`, `SplitArea` and `PaneArea`.
 - [Dialogs](docs/ui-dialogs.md): `Dialog`, `DialogHost`, the dialog stack and the standard prompts.
 
-## License and credits
+## Licences & Attribution
 
-craft-libs is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 ArtCraft Team and the craft-libs contributors. Required notices are in [NOTICE](NOTICE).
+Ce projet (**kuilingaone-core**, maintenu par **Kuilinga Digital Hub** — [kuilinga.tech](https://kuilinga.tech) pour **KuilingaOS / KuilingaOffice**) est distribué sous double licence **`MIT OR Apache-2.0`**, au choix.
 
-Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
-with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md).
+Les mentions de copyright d'origine (`Copyright (c) 2026 ArtCraft Team and the craft-libs contributors`), notices et attributions sont intégralement conservées dans :
+- [LICENSE-MIT](LICENSE-MIT)
+- [LICENSE-APACHE](LICENSE-APACHE)
+- [NOTICE](NOTICE)
+- [ATTRIBUTION.md](ATTRIBUTION.md)
+
+Les polices, icônes, images et autres ressources intégrées conservent leurs propres licences ouvertes, détaillées dans [ATTRIBUTION.md](ATTRIBUTION.md).
