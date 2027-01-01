@@ -1,8 +1,8 @@
-# kuilingaone-core — KuilingaOffice
+# kuilingaone-core — KuilingaOne
 
-Socle technique partagé de la suite **KuilingaOffice** (développé pour **KuilingaOS** par **Kuilinga Digital Hub** — [kuilinga.tech](https://kuilinga.tech)).
+Socle technique partagé de la suite **KuilingaOne** (développé pour **KuilingaOS** par **Kuilinga Digital Hub** — [kuilinga.tech](https://kuilinga.tech)).
 
-Ce dépôt (`https://github.com/Kuilinga/kuilingaone-core`) regroupe les bibliothèques Rust (workspace Cargo) utilisées par les applications **KuilingaOffice** (`kwrite`, `kequa`, `kprez`, ainsi que la façade aliasée en `kuilinga`).
+Ce dépôt (`https://github.com/Kuilinga/kuilingaone-core`) regroupe les bibliothèques Rust (workspace Cargo) utilisées par les applications **KuilingaOne** (`kwrite`, `kequa`, `kprez`, ainsi que la façade aliasée en `kuilinga`).
 
 > Basé sur `craft-libs` (double licence `MIT OR Apache-2.0`). Les mentions de copyright, notices et attributions d'origine sont intégralement conservées dans [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE), [NOTICE](NOTICE) et [ATTRIBUTION.md](ATTRIBUTION.md).
 
@@ -13,7 +13,7 @@ A Cargo workspace (edition 2024, resolver 3). Each library is a crate under `cra
 (`license.workspace = true`, and so on) and `[lints] workspace = true`. A crate that another
 member depends on is registered in `[workspace.dependencies]` in the root `Cargo.toml`.
 
-## Utilisation dans KuilingaOffice
+## Utilisation dans KuilingaOne
 
 Les applications de la suite (`kwrite`, `kequa`, `kprez`) consomment ce dépôt comme socle partagé (version `0.1.0`, Rust 1.95 ou supérieur, intégrations UI basées sur egui 0.36).
 
@@ -549,7 +549,7 @@ Framework docs:
 
 ## Licences & Attribution
 
-Ce projet (**kuilingaone-core**, maintenu par **Kuilinga Digital Hub** — [kuilinga.tech](https://kuilinga.tech) pour **KuilingaOS / KuilingaOffice**) est distribué sous double licence **`MIT OR Apache-2.0`**, au choix.
+Ce projet (**kuilingaone-core**, maintenu par **Kuilinga Digital Hub** — [kuilinga.tech](https://kuilinga.tech) pour **KuilingaOS / KuilingaOne**) est distribué sous double licence **`MIT OR Apache-2.0`**, au choix.
 
 Les mentions de copyright d'origine (`Copyright (c) 2026 ArtCraft Team and the craft-libs contributors`), notices et attributions sont intégralement conservées dans :
 - [LICENSE-MIT](LICENSE-MIT)
