@@ -142,6 +142,9 @@ Consultez [CHANGELOG.md](CHANGELOG.md) pour les notes de version et [docs/versio
 - [`craft-dwg`](crates/dwg/README.md): bounded byte-level DWG↔DXF conversion with diagnostics,
   capped output and an optional child-process worker; the `acadrust` dependency remains isolated
   behind bytes and is unavailable on wasm32 and FreeBSD/aarch64.
+- [`craft-eclavier`](crates/eclavier/README.md): ANB (Alphabet National Burkinabe) input-method
+  engine, optional `egui` toolbar, and `craft-proof` Language Pack builder for Mooré (`mos`),
+  Dioula (`dyu`), and Fulfulde (`ff`).
 - [`craft-ecproj-format`](crates/ecproj-format/README.md): the envelope of EffectCraft `.ecproj`
   project files: `savedBy`, the schema version and its check, and the file object with the
   project and its saved view as type parameters. The project model stays in EffectCraft.

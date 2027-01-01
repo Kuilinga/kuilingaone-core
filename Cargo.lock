@@ -2626,6 +2626,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-eclavier"
+version = "0.1.0"
+dependencies = [
+ "craft-proof",
+ "eframe",
+ "egui",
+ "serde",
+ "tempfile",
+]
+
+[[package]]
 name = "craft-ecproj-format"
 version = "0.1.0"
 dependencies = [

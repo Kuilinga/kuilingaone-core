@@ -1,0 +1,36 @@
+[package]
+name = "craft-eclavier"
+description = "ANB (Alphabet National Burkinabe) input method engine and optional egui toolbar for typing national languages (Moore, Dioula, Fulfulde) across Craft apps"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Serialize language and keyboard trigger configuration via serde.
+serde = ["dep:serde"]
+# Optional egui toolbar and physical-key shortcut interceptor for Craft apps.
+ui = ["dep:egui"]
+
+[dependencies]
+egui = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+
+[dev-dependencies]
+craft-proof = { workspace = true }
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "x11", "wayland", "default_fonts"] }
+tempfile = "3"
+
+[[example]]
+name = "playground"
+path = "examples/playground.rs"
+required-features = ["ui"]
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
